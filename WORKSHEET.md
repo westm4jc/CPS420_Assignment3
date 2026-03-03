@@ -93,7 +93,14 @@ Open each file and answer the questions in your own words.
 - Which column has a default value? What is it?
 
 ```
-Your answer:
+Your answer: 
+                    The 'Item' model maps the table name as "items". 
+
+                    id is an Integer, name is a String, 
+                    description is a String, and price is a float.
+                    
+                    The column with a default value is description. Its default value is "".
+
 ```
 
 ### 1b. `db/database.py`
@@ -103,6 +110,9 @@ Your answer:
 
 ```
 Your answer:
+            The function create_engine() creates the engine. It is written into a variable called "engine".
+
+            The function get_db() returns a Generator. It uses yield to return the generator and then keep the rest of the code afterwards moving.
 ```
 
 ### 1c. `app.py`
@@ -113,6 +123,11 @@ Your answer:
 
 ```
 Your answer:
+                @app.on_event("startup") and @app.on_event are virtually the same, except that ("startup") signifies
+                that the event is specifically for start up. These are used for SQLite, while SQLalchemy will use lifespan events.
+
+                app.py could receive a database session w/o importing 'Session' if someone wrote their own Session code manually.
+                
 ```
 
 ---
@@ -206,11 +221,11 @@ Open `http://127.0.0.1:8000/docs` (Swagger UI) and test each endpoint:
 For each endpoint, record the HTTP status code you received:
 
 ```
-GET /items          status: ____
-GET /items/1        status: ____
-POST /items         status: ____
-DELETE /items/1     status: ____
-POST /items/discount status: ____
+GET /items          status: __200__
+GET /items/1        status: __200__
+POST /items         status: __201__
+DELETE /items/1     status: __200__
+POST /items/discount status: __200__
 ```
 
 ---
@@ -222,25 +237,27 @@ Answer in 2-3 sentences each.
 1. **Why is it better to keep database queries out of `app.py`?**
 
 ```
-Your answer:
+Your answer: To make it more manageable and increase security. 
+            If the database link was present in app.py, and app.py was not properly secured, then anyone would be able to see the database information.
 ```
 
 2. **What would you need to change if you switched from SQLite to PostgreSQL?**
 
 ```
-Your answer:
+Your answer:  I would need to add a server, as PostgreSQL requires one for database sessions.
 ```
 
 3. **How does Jinja2 template inheritance (base.html) reduce code duplication?**
 
 ```
-Your answer:
+Your answer: It works literally as a base, so the main application will be much less cluttered.
+                I won't have to manually add divs, headers, tds, etc, for everything to show up.
 ```
 
 4. **What does `db.refresh(item)` do after `db.commit()`?**
 
 ```
-Your answer:
+Your answer: db.refresh(item) changes the db to reflect what was on the db.commit().
 ```
 
 ---

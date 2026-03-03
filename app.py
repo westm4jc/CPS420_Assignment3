@@ -90,7 +90,7 @@ def read_items(db: Session = Depends(get_db)):
     return item_service.get_all_items(db)
 
 
-@app.get("/items/{item_id}", response_model=ItemResponse)
+@app.get("/item/{item_id}", response_model=ItemResponse)
 def read_item(item_id: int, db: Session = Depends(get_db)):
     item = item_service.get_item_by_id(db, item_id)
     if item is None:
@@ -98,7 +98,7 @@ def read_item(item_id: int, db: Session = Depends(get_db)):
     return item
 
 
-@app.put("/items/{item_id}", response_model=ItemResponse)
+@app.put("/item/{item_id}", response_model=ItemResponse)
 def update_item(item_id: int, item: ItemCreate, db: Session = Depends(get_db)):
     updated = item_service.update_item(
         db, item_id,
@@ -111,7 +111,7 @@ def update_item(item_id: int, item: ItemCreate, db: Session = Depends(get_db)):
     return updated
 
 
-@app.delete("/items/{item_id}")
+@app.delete("/item/{item_id}")
 def delete_item(item_id: int, db: Session = Depends(get_db)):
     deleted = item_service.delete_item(db, item_id)
     if not deleted:
